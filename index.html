@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geonnamul TV - Anti Gravity Proposal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Matter.js Physics Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation Menu (Simplified) -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <div class="nav-logo">Geonnamul TV</div>
+        </div>
+        <!-- Menu removed as requested -->
+    </nav>
+
+    <!-- ... (City Scene skipped in this replacement tool, focusing on structure around line 18 and modals) ... -->
+
+    <!-- BACKGROUND TEXT and CITY SCENE are below, not changing them here for brevity of the tool call if possible, but I need to target specific lines. Let's do a bigger chunk to be safe or separate edits. 
+    Actually, let's just do the menu removal first. Wait, I should do it all in one go if I can locate it using MultiReplace or just careful contexts. 
+    Since the file is small enough, I'll use MultiReplace for precision.
+    -->
+
+    <!-- Background Text -->
+    <div class="bg-watermark">Digital Signage Proposal</div>
+
+    <!-- City Composition Container -->
+    <div id="city-scene">
+        <!-- Background is set in CSS -->
+
+        <!-- Billboard: SNU (Left) -->
+        <div class="billboard-item" id="bb-snu" onclick="openModal('modal-snu')">
+            <div class="label-text">SEOUL</div>
+            <div class="glow-effect blue"></div>
+        </div>
+
+        <!-- Billboard: Myeongdong (Center/Back) -->
+        <div class="billboard-item" id="bb-myeongdong" onclick="openModal('modal-myeongdong')">
+            <div class="label-text">MYEONGDONG</div>
+            <div class="glow-effect yellow"></div>
+        </div>
+
+        <!-- Billboard: Gangnam (Right) -->
+        <div class="billboard-item" id="bb-gangnam" onclick="openModal('modal-gangnam')">
+            <div class="label-text">GANGNAM</div>
+            <div class="glow-effect red"></div>
+        </div>
+    </div>
+
+    <!-- Modals (Kept Exact Same Logic) -->
+    <div id="modal-overlay" class="hidden">
+
+        <!-- SNU Modal -->
+        <div id="modal-snu" class="modal-content hidden">
+            <button class="close-btn">&times;</button>
+            <div class="modal-flex">
+                <div class="modal-visual">
+                    <img src="assets/snu_cutout.png" alt="Seoul Nat'l Univ">
+                </div>
+                <div class="modal-info">
+                    <h2 class="neon-text-blue">서울대입구역 사거리 (우남빌딩)</h2>
+                    <div class="modal-body">
+                        <p><strong>핵심 타겟:</strong> 2030 세대 및 관악구 거주자</p>
+                        <p><strong>위치:</strong> 서울시 관악구 관악로 185 우남빌딩 벽면</p>
+                        <p><strong>규격:</strong> 가로 6.0m × 세로 8.0m (Full LED)</p>
+                        <p><strong>운영:</strong> 06:00 ~ 24:00 (18시간)</p>
+                        <p><strong>노출:</strong> 20초 기준 / 1일 100회 이상</p>
+                        <p><strong>유동량:</strong> 차량 110,200대 / 인구 220,400명</p>
+                        <hr>
+                        <p class="price">월 500만원 <small>(VAT 별도)</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gangnam Modal -->
+        <div id="modal-gangnam" class="modal-content hidden">
+            <button class="close-btn">&times;</button>
+            <div class="modal-flex">
+                <div class="modal-visual">
+                    <img src="assets/gangnam_cutout.png" alt="Gangnam Billboard">
+                </div>
+                <div class="modal-info">
+                    <h2 class="neon-text-red">강남대로 (우신빌딩)</h2>
+                    <div class="modal-body">
+                        <p><strong>핵심 타겟:</strong> 대한민국 최대 교통량, 강남 유동인구</p>
+                        <p><strong>위치:</strong> 서울시 서초구 서초동 1304-5 우신빌딩 옥상</p>
+                        <p><strong>규격:</strong> 가로 10.5m × 세로 6.5m (Full LED)</p>
+                        <p><strong>운영:</strong> 06:00 ~ 24:00 (18시간)</p>
+                        <p><strong>노출:</strong> 20초 기준 / 1일 100회 이상</p>
+                        <p><strong>유동량:</strong> 차량 81,165대 / 인구 105,515명</p>
+                        <hr>
+                        <p class="price">월 1,000만원 <small>(VAT 별도)</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Myeongdong Modal -->
+        <div id="modal-myeongdong" class="modal-content hidden">
+            <button class="close-btn">&times;</button>
+            <div class="modal-flex">
+                <div class="modal-visual">
+                    <img src="assets/myeongdong_cutout.png" alt="Myeongdong Billboard">
+                </div>
+                <div class="modal-info">
+                    <h2 class="neon-text-yellow">명동 회현사거리 (충무빌딩)</h2>
+                    <div class="modal-body">
+                        <p><strong>핵심 타겟:</strong> 글로벌 관광객, 중국 소비자</p>
+                        <p><strong>위치:</strong> 서울시 중구 충무로1가 25번지 충무빌딩 옥상</p>
+                        <p><strong>규격:</strong> 가로 11.6m × 세로 6.85m (Full LED)</p>
+                        <p><strong>운영:</strong> 06:00 ~ 24:00 (18시간)</p>
+                        <p><strong>노출:</strong> 1일 100회 이상</p>
+                        <p><strong>유동량:</strong> 차량 70,010대 / 인구 91,013명</p>
+                        <hr>
+                        <p class="price">월 1,000만원 <small>(VAT 별도)</small></p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Fixed Bottom Right Contact -->
+    <div class="bottom-contact">
+        Advertising Inquiry : <span class="email-highlight">geonnamultv@gmail.com</span>
+    </div>
+
+    <!-- Scripts (No Physics) -->
+    <script>
+        // Simple Pure JS for Modals interactions
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            const overlay = document.getElementById('modal-overlay');
+            if (modal && overlay) {
+                overlay.classList.remove('hidden');
+                modal.classList.remove('hidden');
+            }
+        }
+
+        // Close logic
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'modal-overlay' || e.target.classList.contains('close-btn')) {
+                document.getElementById('modal-overlay').classList.add('hidden');
+                document.querySelectorAll('.modal-content').forEach(m => m.classList.add('hidden'));
+            }
+        });
+    </script>
+</body>
+
+</html>

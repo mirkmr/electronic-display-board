@@ -1,0 +1,544 @@
+/* Global Settings */
+:root {
+    --bg-color: #111827;
+    --text-color: #ffffff;
+    --neon-blue: #00f0ff;
+    --neon-red: #ff003c;
+    --neon-yellow: #fcee0a;
+    --glass-bg: rgba(17, 24, 39, 0.85);
+    --font-main: 'Noto Sans KR', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    /* No scroll, all physics */
+    background-color: var(--bg-color);
+    font-family: var(--font-main);
+    user-select: none;
+    /* Prevent text selection while dragging */
+}
+
+/* Navigation Menu */
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 3rem;
+    /* Increased padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    pointer-events: auto;
+    /* Ensure clickable */
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-logo {
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.1em;
+    font-size: 1.2rem;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+    /* More space between items */
+    margin: 0;
+    padding: 0;
+    padding-right: 15vw;
+    /* Move significantly left (15% of viewport) */
+}
+
+.nav-menu li {
+    color: #aaa;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.nav-menu li:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Reset Button (In Nav) */
+#reset-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 5px 15px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 0.75rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+#reset-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+}
+
+/* Scanner Zone - Top Left */
+#scanner-zone {
+    position: absolute;
+    top: 80px;
+    left: 40px;
+    width: 250px;
+    /* Wider for building image */
+    height: 150px;
+
+    border: none;
+    /* Removed dashed border for realistic look */
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* Label at bottom */
+    text-align: center;
+    padding-bottom: 10px;
+
+    z-index: 5;
+    pointer-events: none;
+
+    /* Building Billboard Background */
+    background: url('assets/scanner_bg.png') no-repeat center center;
+    background-size: cover;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#scanner-zone::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 240, 255, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#scanner-zone.active {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0, 255, 100, 0.4);
+}
+
+#scanner-zone.active::after {
+    opacity: 1;
+    /* Glow effect on activation */
+}
+
+.scanner-label {
+    color: #fff;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    text-shadow: 0 1px 3px #000;
+    z-index: 2;
+}
+
+/* City Composition */
+#city-scene {
+    width: 100vw;
+    height: 100vh;
+    background: url('assets/city_bg.png') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    perspective: 1000px;
+    /* 3D Perspective for billboards */
+}
+
+/* Common Billboard Style */
+.billboard-item {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.3s, filter 0.3s;
+    filter: brightness(0.8);
+    transform-style: preserve-3d;
+}
+
+.billboard-item:hover {
+    transform: scale(1.05) translateZ(10px);
+    filter: brightness(1.2);
+    z-index: 10;
+}
+
+.billboard-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Drop shadow to detach from wireframe bg */
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.8));
+}
+
+.label-text {
+    position: absolute;
+    bottom: -60px;
+    /* Moved down a bit more */
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 2rem;
+    /* Increased size */
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 10px currentColor, 0 0 20px #000;
+    /* Stronger shadow */
+    white-space: nowrap;
+    opacity: 1;
+    /* Always visible */
+
+    /* "I am here" Badge Style */
+    background: rgba(0, 0, 0, 0.6);
+    padding: 5px 15px;
+    border-radius: 50px;
+    border: 1px solid currentColor;
+    backdrop-filter: blur(4px);
+
+    /* Animation to say "I am here!" */
+    animation: floatAndGlow 2s ease-in-out infinite;
+}
+
+.billboard-item:hover .label-text {
+    /* No change on hover, always active */
+}
+
+@keyframes floatAndGlow {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+        box-shadow: 0 0 10px currentColor;
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+        box-shadow: 0 0 30px currentColor;
+        /* Pulse glow */
+    }
+}
+
+/* Specific Positions based on Wireframe perspective */
+/* Left Building */
+#bb-snu {
+    top: 20%;
+    left: 5%;
+    width: 25vw;
+    transform: rotateY(15deg);
+    /* Face inward */
+}
+
+#bb-snu .label-text,
+#bb-snu .glow-effect {
+    color: #00f0ff;
+}
+
+/* Center/Back Building */
+#bb-myeongdong {
+    top: 15%;
+    left: 40%;
+    width: 20vw;
+    /* Slightly further back */
+}
+
+#bb-myeongdong .label-text,
+#bb-myeongdong .glow-effect {
+    color: #fcee0a;
+}
+
+/* Right Building */
+#bb-gangnam {
+    top: 15%;
+    right: 5%;
+    width: 28vw;
+    transform: rotateY(-15deg);
+    /* Face inward */
+}
+
+#bb-gangnam .label-text,
+#bb-gangnam .glow-effect {
+    color: #ff003c;
+}
+
+/* Fix Hover Effects for Rotated Billboards */
+#bb-snu:hover {
+    transform: rotateY(15deg) scale(1.05) translateZ(10px);
+    z-index: 20;
+}
+
+#bb-gangnam:hover {
+    transform: rotateY(-15deg) scale(1.05) translateZ(10px);
+    z-index: 20;
+}
+
+
+/* Neon Glow Animation */
+.glow-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    box-shadow: inset 0 0 50px currentColor;
+    opacity: 0;
+    mix-blend-mode: screen;
+    animation: neonPulse 2s infinite alternate;
+}
+
+.billboard-item:hover .glow-effect {
+    opacity: 1;
+}
+
+@keyframes neonPulse {
+    0% {
+        opacity: 0.3;
+    }
+
+    100% {
+        opacity: 0.8;
+    }
+}
+
+/* Old Reset Button Styles Removed */
+
+/* Modals */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+/* Modals (Split Layout) */
+.modal-content {
+    background: #111827;
+    /* Solid background for image contrast */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0;
+    /* Remove padding for flush image */
+    border-radius: 15px;
+
+    /* Fixed Dimensions for Uniformity */
+    width: 900px;
+    height: 600px;
+    /* Fixed Height */
+
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    color: #fff;
+    overflow: hidden;
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    /* Flex container */
+}
+
+/* Ensure flex children fill the height */
+.modal-flex {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    /* Fill parent fixed height */
+    flex-direction: row;
+}
+
+/* Image Section */
+.modal-visual {
+    width: 50%;
+    background: #fff;
+    /* White background to match the Map/Photo assets */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.modal-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Ensure the full Photo+Map is visible */
+}
+
+/* Info Section */
+.modal-info {
+    width: 50%;
+    padding: 2.5rem;
+    overflow-y: auto;
+    position: relative;
+    display: block;
+    /* Reset from flex */
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.modal-body p {
+    margin: 0.8rem 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ddd;
+}
+
+.modal-body strong {
+    color: #fff;
+    margin-right: 0.5rem;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: right;
+    margin-top: 1rem;
+}
+
+.contact-btn {
+    width: 100%;
+    padding: 1rem;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-weight: 900;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+}
+
+.contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.close-btn:hover {
+    background: rgba(255, 0, 0, 0.8);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .modal-flex {
+        flex-direction: column;
+    }
+
+    .modal-visual,
+    .modal-info {
+        width: 100%;
+    }
+
+    .modal-visual {
+        height: 200px;
+    }
+
+    .modal-info {
+        padding: 1.5rem;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes modalPop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Fixed Bottom Right Contact */
+.bottom-contact {
+    position: fixed;
+    bottom: 30px;
+    right: 40px;
+    z-index: 1000;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+    user-select: none;
+    /* Text not selectable */
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+.bottom-contact:hover {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: #fff;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.email-highlight {
+    color: #00f0ff;
+    font-weight: 700;
+    margin-left: 5px;
+    user-select: all;
+    /* Only email is selectable */
+    cursor: text;
+}
